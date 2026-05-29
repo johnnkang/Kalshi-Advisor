@@ -1,0 +1,28 @@
+# Render Blueprint — deploys the Quant Desk for Kalshi as a single Docker web service
+# (FastAPI serves the API under /api and the built SPA at /).
+#
+# Deploy: push this repo to GitHub, then in Render → New → Blueprint, point at the repo.
+services:
+  - type: web
+    name: quant-desk-kalshi
+    runtime: docker
+    plan: free            # free tier sleeps after inactivity and has no persistent disk
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: REFRESH_INTERVAL_SECONDS
+        value: "900"
+      # AI layer stays deferred: leave ANTHROPIC_API_KEY unset to run quant-only.
+      # To enable later, add it as a secret env var in the Render dashboard — no redeploy/code change needed.
+
+    # --- Track Record persistence (optional) ---
+    # The free plan has no persistent disk, so the SQLite DB resets on each deploy/restart.
+    # The app is fully functional without it (quant-only has nothing to persist yet).
+    # To keep settled-pick history across deploys: upgrade to a paid plan, uncomment the
+    # disk block below, and set DB_PATH=/data/kalshi_advisor.db in envVars above.
+    #
+    # disk:
+    #   name: data
+    #   mountPath: /data
+    #   sizeGB: 1

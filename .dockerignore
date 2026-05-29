@@ -1,0 +1,31 @@
+# Python
+**/__pycache__/
+**/*.py[cod]
+backend/.venv/
+backend/.pytest_cache/
+backend/tests/
+
+# Env / secrets — never bake into the image
+**/.env
+backend/.env
+
+# Database / local data
+**/*.db
+**/*.sqlite*
+backend/data/
+data/
+
+# Node / frontend build outputs (rebuilt inside the image)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Docs / git / editor
+.git/
+.github/
+*.md
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.impeccable/

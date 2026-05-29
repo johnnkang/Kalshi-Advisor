@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-05-28T00:00:00Z",
+  "title": "Design System: Quant Desk for Kalshi",
+  "extensions": {
+    "colorMeta": {
+      "signal-amber": {
+        "role": "primary",
+        "displayName": "Signal Amber",
+        "canonical": "#f0b545",
+        "tonalRamp": ["#241803", "#3d2a07", "#5c400c", "#84621a", "#b6892b", "#f0b545", "#f7c969", "#fde4ad"]
+      },
+      "affirm-emerald": {
+        "role": "secondary",
+        "displayName": "Affirm Emerald",
+        "canonical": "#36c890",
+        "tonalRamp": ["#06241a", "#0a3a2a", "#0f5740", "#157a59", "#1fa276", "#36c890", "#6ad9b1", "#aeead4"]
+      },
+      "negate-rose": {
+        "role": "tertiary",
+        "displayName": "Negate Rose",
+        "canonical": "#f15f6e",
+        "tonalRamp": ["#2c0a0f", "#481016", "#6b1820", "#94232e", "#c1394a", "#f15f6e", "#f792a0", "#fbc8cf"]
+      },
+      "terminal-ink": {
+        "role": "neutral",
+        "displayName": "Terminal Ink",
+        "canonical": "#0a0b0e",
+        "tonalRamp": ["#0a0b0e", "#0d0f14", "#13161d", "#181c25", "#2a2f3b", "#586070", "#8a909d", "#edeef2"]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#edeef2",
+        "tonalRamp": ["#0a0b0e", "#181c25", "#2a2f3b", "#586070", "#8a909d", "#b9bdc7", "#edeef2", "#ffffff"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles only (h1). Fraunces serif." },
+      "headline": { "displayName": "Headline", "purpose": "Selected market title; empty-state headings. Fraunces." },
+      "body": { "displayName": "Body", "purpose": "Default UI text and prose. Spline Sans." },
+      "label": { "displayName": "Label", "purpose": "Functional micro-labels, stat captions, table headers. Uppercase, tracked." },
+      "mono": { "displayName": "Mono", "purpose": "All data: probabilities, prices, metrics, tickers. Tabular figures." }
+    },
+    "shadows": [
+      { "name": "hover-lift", "value": "0 14px 40px -18px rgba(0,0,0,0.7)", "purpose": "Pick card on hover only; paired with 2px upward translate." },
+      { "name": "amber-glow", "value": "0 8px 22px -10px rgba(240,181,69,0.65)", "purpose": "Primary button and brand-mark identity glow." },
+      { "name": "amber-focus-ring", "value": "0 0 0 3px rgba(240,181,69,0.13)", "purpose": "Search input focus ring." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Probability-bar fill and reveal easing." },
+      { "name": "ease-standard", "value": "ease", "purpose": "Default state transitions, 120-180ms." },
+      { "name": "card-rise", "value": "translateY(8px) -> 0, opacity 0 -> 1, 0.4s, staggered 40ms", "purpose": "Pick-card entrance; suppressed under reduced motion (forces visible end-state)." }
+    ],
+    "breakpoints": [
+      { "name": "collapse", "value": "860px", "purpose": "Sidebar collapses to a horizontal top strip; analysis two-column layout stacks." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single primary action on a surface (e.g. Refresh analysis).",
+      "html": "<button class=\"ds-btn-primary\">Refresh analysis</button>",
+      "css": ".ds-btn-primary { font-family: 'Spline Sans', sans-serif; font-size: 13.5px; font-weight: 600; color: #0a0b0e; background: linear-gradient(150deg, #ffcf6b, #f0b545); border: none; border-radius: 10px; padding: 10px 16px; cursor: pointer; box-shadow: 0 8px 22px -10px rgba(240,181,69,0.65); transition: filter .15s, box-shadow .15s, transform .06s; } .ds-btn-primary:hover { filter: brightness(1.05); box-shadow: 0 10px 26px -10px rgba(240,181,69,0.8); } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action; quieter than primary.",
+      "html": "<button class=\"ds-btn-ghost\">Re-run analysis</button>",
+      "css": ".ds-btn-ghost { font-family: 'Spline Sans', sans-serif; font-size: 13.5px; font-weight: 600; color: #f0b545; background: transparent; border: 1px solid #ffffff1f; border-radius: 10px; padding: 10px 16px; cursor: pointer; transition: border-color .15s, background .15s; } .ds-btn-ghost:hover { border-color: #f0b545; background: rgba(240,181,69,0.13); }"
+    },
+    {
+      "name": "Side Badge (YES / NO)",
+      "kind": "chip",
+      "refersTo": "sidebadge-yes",
+      "description": "Recommendation direction. Color always paired with the text label.",
+      "html": "<span class=\"ds-badge ds-badge-yes\">BUY YES</span> <span class=\"ds-badge ds-badge-no\">BUY NO</span> <span class=\"ds-badge ds-badge-pass\">PASS</span>",
+      "css": ".ds-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 5px 10px; border-radius: 7px; } .ds-badge-yes { color: #36c890; background: rgba(54,200,144,0.13); } .ds-badge-no { color: #f15f6e; background: rgba(241,95,110,0.13); } .ds-badge-pass { color: #8a909d; background: rgba(255,255,255,0.05); }"
+    },
+    {
+      "name": "Category Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Quiet metadata tag (market category).",
+      "html": "<span class=\"ds-chip\">Economics</span>",
+      "css": ".ds-chip { font-family: 'Spline Sans', sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: .03em; color: #8a909d; background: rgba(255,255,255,0.05); border: 1px solid #ffffff12; border-radius: 999px; padding: 3px 9px; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Market search field; amber focus ring.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search markets…\" />",
+      "css": ".ds-input { font-family: 'Spline Sans', sans-serif; font-size: 14px; color: #edeef2; background: #13161d; border: 1px solid #ffffff12; border-radius: 11px; padding: 12px 15px; width: 280px; } .ds-input::placeholder { color: #586070; } .ds-input:focus { outline: none; border-color: rgba(240,181,69,0.5); box-shadow: 0 0 0 3px rgba(240,181,69,0.13); }"
+    },
+    {
+      "name": "Probability Bar",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Labeled track comparing market vs fair value; mono percentage.",
+      "html": "<div class=\"ds-prob\"><span class=\"ds-prob-name\">Market</span><div class=\"ds-prob-track\"><div class=\"ds-prob-fill\" style=\"width:62%\"></div></div><span class=\"ds-prob-val\">62%</span></div>",
+      "css": ".ds-prob { display: grid; grid-template-columns: 78px 1fr 46px; align-items: center; gap: 10px; } .ds-prob-name { font-family: 'Spline Sans', sans-serif; font-size: 11px; color: #8a909d; } .ds-prob-track { height: 7px; border-radius: 4px; background: rgba(255,255,255,0.06); overflow: hidden; } .ds-prob-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, rgba(240,181,69,0.5), #f0b545); transition: width .5s cubic-bezier(0.22,1,0.36,1); } .ds-prob-val { font-family: 'JetBrains Mono', monospace; font-feature-settings: 'tnum' 1; font-size: 12px; text-align: right; color: #edeef2; }"
+    },
+    {
+      "name": "Nav Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Sidebar navigation link with amber active rail.",
+      "html": "<a class=\"ds-nav active\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><circle cx=\"10\" cy=\"10\" r=\"7\"/><circle cx=\"10\" cy=\"10\" r=\"3.2\"/></svg><span>Best Picks</span><span class=\"ds-rail\"></span></a>",
+      "css": ".ds-nav { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 9px; font-family: 'Spline Sans', sans-serif; font-size: 14.5px; font-weight: 500; color: #8a909d; cursor: pointer; transition: color .15s, background .15s; } .ds-nav:hover { color: #edeef2; background: rgba(255,255,255,0.04); } .ds-nav.active { color: #edeef2; background: rgba(240,181,69,0.13); } .ds-nav.active svg { color: #f0b545; } .ds-rail { position: absolute; left: -6px; top: 50%; transform: translateY(-50%); width: 3px; height: 22px; border-radius: 0 3px 3px 0; background: #f0b545; opacity: 0; } .ds-nav.active .ds-rail { opacity: 1; }"
+    },
+    {
+      "name": "Pick Card",
+      "kind": "card",
+      "refersTo": "card-pick",
+      "description": "A ranked recommendation: ticker, side badge, edge hero, probability bars, metrics.",
+      "html": "<a class=\"ds-pick\"><div class=\"ds-pick-top\"><span class=\"ds-ticker\">KXCPI-26</span><span class=\"ds-chip\">Economics</span></div><div class=\"ds-pick-head\"><span class=\"ds-badge ds-badge-yes\">BUY YES</span><div class=\"ds-edge\">+8.4<span>pts edge</span></div></div><h3 class=\"ds-pick-title\">Will CPI come in above 3.2% this month?</h3></a>",
+      "css": ".ds-pick { display: block; background: linear-gradient(180deg, #13161d, #0d0f14); border: 1px solid #ffffff12; border-radius: 14px; padding: 16px 17px; text-decoration: none; transition: border-color .16s, transform .1s, box-shadow .16s; } .ds-pick:hover { border-color: #ffffff1f; transform: translateY(-2px); box-shadow: 0 14px 40px -18px rgba(0,0,0,0.7); } .ds-pick-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; } .ds-ticker { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #586070; } .ds-pick-head { display: flex; align-items: center; justify-content: space-between; } .ds-edge { display: flex; align-items: baseline; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 600; color: #36c890; } .ds-edge span { font-size: 10px; font-weight: 500; color: #586070; } .ds-pick-title { font-family: 'Spline Sans', sans-serif; font-size: 15.5px; font-weight: 500; line-height: 1.32; color: #edeef2; margin: 13px 0 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Research Terminal",
+    "overview": "Quant Desk reads like a quant analyst's research station, not a betting app. The surface is near-black terminal ink, broken only by hairline rules and a single amber signal that marks where attention or action belongs. Editorial serif headlines sit above dense, monospaced data so the page reads as considered analysis. The mood is composed and candid: confident enough to say 'buy YES,' and honest enough to say 'no edge, pass.' It rejects casino/gambling hype and the generic SaaS dashboard look. Density is welcome where it earns its place, but stays legible: terminal rigor without Bloomberg overload.",
+    "keyCharacteristics": [
+      "Near-black ink canvas with tonal-layered panels and hairline borders, no heavy chrome.",
+      "One amber signal accent; emerald and rose strictly semantic (YES/NO, win/loss).",
+      "Serif headlines paired with a clean sans body and monospaced, tabular data.",
+      "Flat at rest; depth and glow appear only on hover, action, or the live-status pulse."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Amber means action or attention only: primary buttons, the active nav rail, current selection, edge values, focus. It never fills a surface or decorates a panel. Its scarcity is what makes it read as signal.", "section": "colors" },
+      { "name": "The Semantic-With-Text Rule", "body": "Emerald and rose never carry meaning by color alone. They always accompany a text label (BUY YES, BUY NO, WON, LOST), so the interface is legible to color-blind users and in grayscale.", "section": "colors" },
+      { "name": "The Numbers-Are-Mono Rule", "body": "Any figure a user might compare is set in JetBrains Mono with tabular figures. Data is never set in the body sans, and prose is never set in mono.", "section": "typography" },
+      { "name": "The Serif-Headlines-Only Rule", "body": "Fraunces appears only at headline scale. It is forbidden in labels, buttons, chips, data, and anything 16px or smaller.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat, hairline-bordered planes at rest. Depth appears only as a response to interaction (hover lift) or as the deliberate amber identity glow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Signal Amber (#f0b545) on 10% or less of any screen, action and attention only.",
+      "Do set every comparable figure in JetBrains Mono with tabular figures so columns align.",
+      "Do pair Affirm Emerald / Negate Rose with a text label every time, never color alone.",
+      "Do draw structure with hairline borders and tonal layering; keep surfaces flat at rest.",
+      "Do surface uncertainty honestly: confidence scores, explicit PASS verdicts, the not-financial-advice line.",
+      "Do honor prefers-reduced-motion: card reveals fall back to their visible end-state."
+    ],
+    "donts": [
+      "Don't drift toward casino / gambling hype: no flashing odds, neon win-big, rocket motifs, or slot-machine animation.",
+      "Don't fall into the generic SaaS dashboard look: no cookie-cutter blue-and-white, no endless identical icon-card grids.",
+      "Don't use Signal Amber as a fill or decoration on non-interactive surfaces.",
+      "Don't set data or labels in Fraunces, or body prose in mono.",
+      "Don't add resting drop-shadows to idle cards; depth is a hover/action response only.",
+      "Don't use full-saturation emerald or rose on inactive or decorative elements."
+    ]
+  }
+}
