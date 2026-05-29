@@ -74,11 +74,39 @@ Frontend runs at http://localhost:5173 and proxies API calls to the backend.
 On startup the backend runs the analysis pipeline once, then re-runs it every
 `REFRESH_INTERVAL_SECONDS` (default 900s / 15 min) and re-checks settled outcomes. Set the
 interval to `0` to disable. Runs are serialized (a scheduled and a manual refresh never
-overlap). Check scheduler state any time at **`GET /status`**:
+overlap). Check scheduler state any time at **`GET /api/status`**:
 
 ```json
 { "auto_refresh_enabled": true, "refresh_interval_seconds": 900,
   "last_refresh_at": ..., "next_refresh_at": ..., "last_run_id": "...", "last_error": null }
+```
+
+## Deployment (Render)
+
+In production the app runs as a **single Docker web service**: FastAPI serves the built SPA
+at `/` and mounts the API under `/api`, so there's one origin and no CORS. A multi-stage
+`Dockerfile` builds the frontend with Node and serves it from the Python runtime; `render.yaml`
+is a ready Render Blueprint.
+
+1. Push this repo to GitHub.
+2. In Render → **New → Blueprint**, select the repo. Render reads `render.yaml` and creates the
+   `quant-desk-kalshi` web service (free plan, health check at `/api/health`).
+3. Deploy. The app is live at the assigned `*.onrender.com` URL — quant-only by default.
+
+**Enable the AI layer later (no redeploy/code change):** add `ANTHROPIC_API_KEY` as a secret
+env var in the Render dashboard; the next refresh produces fair-value estimates and picks.
+
+**Persist Track Record history (optional):** the free plan has no disk, so the SQLite DB resets
+on each deploy. To keep settled-pick history, upgrade to a paid plan, uncomment the `disk:`
+block in `render.yaml`, and set `DB_PATH=/data/kalshi_advisor.db`.
+
+> Heads-up: the free plan sleeps after inactivity, pausing background refreshes until the next
+> request wakes it.
+
+### Run the production image locally
+```bash
+docker build -t quant-desk .
+docker run -p 8000:8000 quant-desk      # http://localhost:8000
 ```
 
 ## Tests
