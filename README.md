@@ -1,6 +1,8 @@
 # Kalshi Market Analyzer & Investment Advisor
 
-A local web app that reads **public Kalshi prediction-market data** (no login, no real-money
+**Live:** https://quant-desk-kalshi.onrender.com (quant-only; free Render plan sleeps when idle)
+
+A web app that reads **public Kalshi prediction-market data** (no login, no real-money
 trading), runs each promising market through a quantitative + AI analytical pipeline, and
 surfaces the **best investment options** — defined as good risk/reward tradeoff, higher
 likelihood, and backed by the full analysis.
